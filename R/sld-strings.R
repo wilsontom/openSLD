@@ -1,4 +1,13 @@
-# Extract printable ASCII strings encoded as UTF-16LE.
+#' Extract printable UTF-16LE strings from a binary file
+#'
+#' Finds runs of printable ASCII characters encoded as UTF-16LE and records
+#' their zero-based byte offsets.
+#'
+#' @param path A length-one character string giving the input file path.
+#' @param min_length The minimum number of characters in a returned string.
+#'
+#' @return A data frame with `offset`, `end_offset`, and `text` columns.
+#' @noRd
 .extract_utf16_strings <- function(path, min_length = 3L) {
   con <- file(path, open = "rb")
   on.exit(close(con))

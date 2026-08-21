@@ -1,4 +1,22 @@
-# Parse Thermo Xcalibur .sld sequence records.
+#' Parse a Thermo Xcalibur SLD sequence file
+#'
+#' Extract sequence records and associated metadata from legacy and JSON-based
+#' Thermo Scientific Xcalibur sequence list (`.sld`) files.
+#'
+#' @param path A length-one character string giving the path to an SLD file.
+#'
+#' @return A data frame with one row per sequence entry and the columns
+#'   `row`, `raw_file`, `sequence_name`, `rack`, `vial`, `method_path`,
+#'   `data_path`, `batch`, `block`, `class`, `injOrder`, `sampleOrder`,
+#'   `display_label`, `json_offset`, and `strings_before_json`. User-defined
+#'   fields that are absent from the file are returned as `NA`.
+#'
+#' @examples
+#' path <- system.file("extdata", "example-sequence.sld", package = "openSLD")
+#' sequence <- parse_thermo_sld(path)
+#' head(sequence)
+#'
+#' @export
 parse_thermo_sld <- function(path) {
   all_strings <- .extract_utf16_strings(path, min_length = 1L)
   strings <- all_strings[nchar(all_strings$text) >= 3L, , drop = FALSE]

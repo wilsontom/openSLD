@@ -1,11 +1,29 @@
+#' Return a fallback for a missing or empty value
+#'
+#' @param x A value to inspect.
+#' @param y The fallback value.
+#'
+#' @return `x` when it is nonempty and non-`NULL`; otherwise, `y`.
+#' @noRd
 `%||%` <- function(x, y) {
   if (is.null(x) || length(x) == 0L) y else x
 }
 
+#' Supported user-defined SLD fields
+#'
+#' @return A character vector of field names.
+#' @noRd
 .user_field_names <- c(
   "batch", "block", "class", "injOrder", "sampleOrder"
 )
 
+#' Extract user-defined values preceding a method path
+#'
+#' @param strings A string table returned by `.extract_utf16_strings()`.
+#' @param method_idx The row index of a method path in `strings`.
+#'
+#' @return A named character vector containing the supported user fields.
+#' @noRd
 .user_fields_at_method <- function(strings, method_idx) {
   values <- rep(NA_character_, length(.user_field_names))
   names(values) <- .user_field_names
@@ -36,6 +54,12 @@
   values
 }
 
+#' Convert user-defined columns to their simplest common types
+#'
+#' @param result A parsed SLD data frame.
+#'
+#' @return `result` with user-defined columns converted where possible.
+#' @noRd
 .convert_user_fields <- function(result) {
   for (field in .user_field_names) {
     result[[field]] <- utils::type.convert(result[[field]], as.is = TRUE)
@@ -44,7 +68,12 @@
   result
 }
 
-# Parse the non-JSON layout used by older Xcalibur SLD files.
+#' Parse a legacy Xcalibur SLD string table
+#'
+#' @param strings A string table returned by `.extract_utf16_strings()`.
+#'
+#' @return A data frame with one row per legacy sequence record.
+#' @noRd
 .parse_legacy_sld <- function(strings) {
   is_path <- function(x) {
     has_drive <- nchar(x) >= 3L &
