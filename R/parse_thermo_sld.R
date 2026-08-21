@@ -53,7 +53,7 @@ parse_thermo_sld <- function(path) {
     ]
 
     if (nrow(candidates) >= 5L) {
-      field_rows <- tail(candidates, 5L)
+      field_rows <- utils::tail(candidates, 5L)
       fields <- field_rows$text
 
       rack <- fields[1]
@@ -75,7 +75,7 @@ parse_thermo_sld <- function(path) {
       sequence_name <- NA_character_
       data_path <- NA_character_
       vial <- NA_character_
-      user_fields <- setNames(
+      user_fields <- stats::setNames(
         rep(NA_character_, length(.user_field_names)),
         .user_field_names
       )

@@ -38,7 +38,7 @@
 
 .convert_user_fields <- function(result) {
   for (field in .user_field_names) {
-    result[[field]] <- type.convert(result[[field]], as.is = TRUE)
+    result[[field]] <- utils::type.convert(result[[field]], as.is = TRUE)
   }
 
   result
