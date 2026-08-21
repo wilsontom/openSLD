@@ -15,6 +15,8 @@ concurrency:
 jobs:
   test-coverage:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -32,4 +34,60 @@ jobs:
           needs: coverage
 
       - name: Require 100% test coverage
-        run: Rscript scripts/coverage.R
+        run: |
+          coverage <- covr::package_coverage(type = "tests")
+          percent <- covr::percent_coverage(coverage)
+
+          print(coverage)
+
+          if (percent < 100) {
+            stop(sprintf("Test coverage is %.2f%%; expected 100%%.", percent))
+          }
+
+          rounded_percent <- round(percent)
+          color <- if (rounded_percent >= 90) {
+            "brightgreen"
+          } else if (rounded_percent >= 80) {
+            "green"
+          } else if (rounded_percent >= 70) {
+            "yellowgreen"
+          } else if (rounded_percent >= 60) {
+            "yellow"
+          } else if (rounded_percent >= 50) {
+            "orange"
+          } else {
+            "red"
+          }
+
+          writeLines(as.character(rounded_percent), "coverage_percent.txt")
+          writeLines(color, "coverage_color.txt")
+        shell: Rscript {0}
+
+      - name: Generate coverage badge
+        run: |
+          coverage=$(cat coverage_percent.txt)
+          color=$(cat coverage_color.txt)
+
+          mkdir -p badges
+          curl -fsSL \
+            "https://raw.githubusercontent.com/pachadotdev/ghacoveragebadge/main/badges/${color}.svg" \
+            -o badges/coverage.svg
+          sed -i "s/{{ COVERAGE }}/${coverage}/g" badges/coverage.svg
+
+      - name: Publish coverage badge
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+          cp badges/coverage.svg /tmp/coverage.svg
+          git checkout -B coverage
+          git rm -rf . || true
+          mkdir -p badges
+          cp /tmp/coverage.svg badges/coverage.svg
+          git add badges/coverage.svg
+
+          if ! git diff --staged --quiet; then
+            git commit -m "Update coverage badge"
+            git push --force origin coverage
+          fi
