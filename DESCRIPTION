@@ -1,0 +1,18 @@
+Package: openSLD
+Type: Package
+Title: Parse Xcalibur Sequence (.sld) Files
+Version: 0.1.0
+Authors@R: c(
+    person("Tom", "Wilson", , "tpw2@aber.ac.uk", c("aut", "cre")))
+Author: Tom Wilson [aut, cre]
+Maintainer: Tom Wilson <tpw2@aber.ac.uk>
+Description: Simple parser for Thermo Scientific Xcalibur Sequence Files.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Imports:
+    jsonlite
+Suggests:
+    covr,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
