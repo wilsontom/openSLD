@@ -1,6 +1,6 @@
 # openSLD
 
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://www.tidyverse.org/lifecycle/#experimental) [![R-CMD-check](https://github.com/wilsontom/openSLD/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wilsontom/openSLD/actions/workflows/R-CMD-check.yaml) [![Test coverage](https://github.com/wilsontom/openSLD/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/wilsontom/openSLD/actions/workflows/test-coverage.yaml) ![License](https://img.shields.io/badge/license-MIT-blue.svg "MIT")
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://www.tidyverse.org/lifecycle/#experimental) [![R-CMD-check](https://github.com/wilsontom/openSLD/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wilsontom/openSLD/actions/workflows/R-CMD-check.yaml) [![Test coverage](https://github.com/wilsontom/openSLD/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/wilsontom/openSLD/actions/workflows/test-coverage.yaml) [![Test coverage](https://raw.githubusercontent.com/wilsontom/openSLD/coverage/badges/coverage.svg)](https://github.com/wilsontom/openSLD/actions/workflows/test-coverage.yaml) ![License](https://img.shields.io/badge/license-MIT-blue.svg "MIT")
 
 `openSLD` parses Thermo Scientific Xcalibur sequence list (`.sld`) files into
 R data frames. It supports legacy and JSON-based layouts and extracts common
