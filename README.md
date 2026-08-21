@@ -1,1 +1,2 @@
 # openSLD
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://www.tidyverse.org/lifecycle/#experimental) [![R-CMD-check](https://github.com/wilsontom/openSLD/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wilsontom/openSLD/actions/workflows/R-CMD-check.yaml) [![Test coverage](https://github.com/wilsontom/openSLD/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/wilsontom/openSLD/actions/workflows/test-coverage.yaml) ![License](https://img.shields.io/badge/license-MIT-blue.svg "MIT")
