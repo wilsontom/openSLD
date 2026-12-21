@@ -4,3 +4,5 @@
 .Ruserdata
 .DS_Store
 AGENTS.md
+*.Rcheck/
+openSLD_*.tar.gz

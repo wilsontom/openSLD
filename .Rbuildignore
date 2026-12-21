@@ -1,3 +1,6 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^\.github$
+^AGENTS\.md$
+^.*\.Rcheck$
+^openSLD_.*\.tar\.gz$
